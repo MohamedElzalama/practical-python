@@ -26,20 +26,25 @@ def read_prices(filename):
     f.close()
     return prices
 
+def print_header():
+    print('%10s %10s %10s %10s' % ('Name', 'Shares', 'Price', 'Change'))
+    print(('-'*10 + ' ')*4)
+
+def print_report(report):
+    print_header()
+    for name, shares, price, change in report:
+        price_text = f'${price:.2f}'
+        print(f'{name:>10s} {shares:>10d} {price_text:>10s} {change:>10.2f}')
+    
+
 def make_report(portfolio, prices):
     report = []
     for name, shares, price in portfolio:
         current_price = float(prices[name])
         change = current_price - price
         report.append((name, shares, current_price, change))
-    print_header()
-    for name, shares, price, change in report:
-        price_text = f'${price:.2f}'
-        print(f'{name:>10s} {shares:>10d} {price_text:>10s} {change:>10.2f}')
+    print_report(report)
 
-def print_header():
-    print('%10s %10s %10s %10s' % ('Name', 'Shares', 'Price', 'Change'))
-    print(('-'*10 + ' ')*4)
 
 portfolio = portfolio_cost('Work/Data/portfolio.csv')
 prices = read_prices('Work/Data/prices.csv')
