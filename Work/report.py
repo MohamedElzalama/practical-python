@@ -36,7 +36,6 @@ def print_report(report):
         price_text = f'${price:.2f}'
         print(f'{name:>10s} {shares:>10d} {price_text:>10s} {change:>10.2f}')
     
-
 def make_report(portfolio, prices):
     report = []
     for name, shares, price in portfolio:
@@ -45,7 +44,9 @@ def make_report(portfolio, prices):
         report.append((name, shares, current_price, change))
     print_report(report)
 
+def portfolio_report(portfolio_file, prices_file):
+    portfolio = portfolio_cost(portfolio_file)
+    prices = read_prices(prices_file)
+    report = make_report(portfolio, prices)
 
-portfolio = portfolio_cost('Work/Data/portfolio.csv')
-prices = read_prices('Work/Data/prices.csv')
-report = make_report(portfolio, prices)
+portfolio_report('Work/Data/portfolio.csv', 'Work/Data/prices.csv')
