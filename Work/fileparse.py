@@ -23,15 +23,15 @@ def parse_csv(filename):
 
 
 
-# Exercise 3.4 - 3.7
+# Exercise 3.4 - 3.10
 import csv
 
-def parse_csv(filename, select=None, types=None, has_headers=True, delimiter=','):
+def parse_csv(filename, select=None, types=None, has_headers=True, delimiter=',', silence_errors=False):
     '''
     Parse a CSV file into a list of records
     '''
     if select and not has_headers:
-        raise RuntimeError('select requires column headers')
+        raise RuntimeError('select argument requires column headers')
 
     with open(filename) as f:
         rows = csv.reader(f, delimiter=delimiter)
@@ -48,7 +48,7 @@ def parse_csv(filename, select=None, types=None, has_headers=True, delimiter=','
             indices = []
 
         records = []
-        for row in rows:
+        for rowno, row in enumerate(rows, start=1):
             if not row:    # Skip rows with no data
                 continue
             # Filter the row if specific columns were selected
@@ -57,7 +57,13 @@ def parse_csv(filename, select=None, types=None, has_headers=True, delimiter=','
 
             # Convert types (after filtering, so types match the selected columns)
             if types:
-                row = [ func(val) for func, val in zip(types, row) ]
+                try:
+                    row = [ func(val) for func, val in zip(types, row) ]
+                except ValueError as e:
+                    if not silence_errors:
+                        print(f"Row {rowno}: Couldn't convert {row}")
+                        print(f'Row {rowno}: Reason {e}')
+                    continue
 
             # Make a dictionary, or a tuple if there are no headers
             if has_headers:
