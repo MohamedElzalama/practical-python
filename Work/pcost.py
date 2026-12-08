@@ -22,7 +22,7 @@ def portfolio_cost(filename):
     '''Computes the total cost (shares*price) of a portfolio file'''
     total_cost = 0.0
     for holding in report.read_portfolio(filename):
-        total_cost += holding['shares'] * holding['price']
+        total_cost += holding.cost()
     return total_cost
 
 def main(argv):

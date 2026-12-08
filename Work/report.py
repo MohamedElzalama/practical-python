@@ -4,11 +4,13 @@
 
 import sys
 import fileparse
+from stock import Stock
 
 def read_portfolio(filename):
-    '''Reads a portfolio file into a list of dicts with name, shares and price'''
+    '''Reads a portfolio file into a list of Stock instances'''
     with open(filename) as f:
-        return fileparse.parse_csv(f, select=['name', 'shares', 'price'], types=[str, int, float])
+        portdicts = fileparse.parse_csv(f, select=['name', 'shares', 'price'], types=[str, int, float])
+    return [Stock(d['name'], d['shares'], d['price']) for d in portdicts]
 
 def read_prices(filename):
     '''Reads a prices file into a dict of name -> price'''
@@ -28,9 +30,9 @@ def print_report(report):
 def make_report(portfolio, prices):
     report = []
     for holding in portfolio:
-        current_price = prices[holding['name']]
-        change = current_price - holding['price']
-        report.append((holding['name'], holding['shares'], current_price, change))
+        current_price = prices[holding.name]
+        change = current_price - holding.price
+        report.append((holding.name, holding.shares, current_price, change))
     print_report(report)
 
 def portfolio_report(portfolio_file, prices_file):
