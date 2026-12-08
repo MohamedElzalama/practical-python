@@ -7,11 +7,13 @@ import fileparse
 
 def read_portfolio(filename):
     '''Reads a portfolio file into a list of dicts with name, shares and price'''
-    return fileparse.parse_csv(filename, select=['name', 'shares', 'price'], types=[str, int, float])
+    with open(filename) as f:
+        return fileparse.parse_csv(f, select=['name', 'shares', 'price'], types=[str, int, float])
 
 def read_prices(filename):
     '''Reads a prices file into a dict of name -> price'''
-    return dict(fileparse.parse_csv(filename, types=[str, float], has_headers=False))
+    with open(filename) as f:
+        return dict(fileparse.parse_csv(f, types=[str, float], has_headers=False))
 
 def print_header():
     print('%10s %10s %10s %10s' % ('Name', 'Shares', 'Price', 'Change'))
