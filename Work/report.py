@@ -2,30 +2,16 @@
 #
 # Exercise 2.4
 
-import csv
 import sys
+import fileparse
 
-def portfolio_cost(filename):
-    '''Computes the total cost (shares*price) of a portfolio file'''
-    portfolio = []
-
-    with open(filename, 'rt') as f:
-        rows = csv.reader(f)
-        headers = next(rows)
-        for row in rows:
-            holding = (row[0], int(row[1]), float(row[2]))
-            portfolio.append(holding)
-    return portfolio
+def read_portfolio(filename):
+    '''Reads a portfolio file into a list of dicts with name, shares and price'''
+    return fileparse.parse_csv(filename, select=['name', 'shares', 'price'], types=[str, int, float])
 
 def read_prices(filename):
-    f = open(filename, 'rt')
-    rows = csv.reader(f)
-    prices ={}
-    for row in rows:
-        if(len(row)>0):
-            prices[row[0]]=row[1] 
-    f.close()
-    return prices
+    '''Reads a prices file into a dict of name -> price'''
+    return dict(fileparse.parse_csv(filename, types=[str, float], has_headers=False))
 
 def print_header():
     print('%10s %10s %10s %10s' % ('Name', 'Shares', 'Price', 'Change'))
@@ -39,14 +25,14 @@ def print_report(report):
     
 def make_report(portfolio, prices):
     report = []
-    for name, shares, price in portfolio:
-        current_price = float(prices[name])
-        change = current_price - price
-        report.append((name, shares, current_price, change))
+    for holding in portfolio:
+        current_price = prices[holding['name']]
+        change = current_price - holding['price']
+        report.append((holding['name'], holding['shares'], current_price, change))
     print_report(report)
 
 def portfolio_report(portfolio_file, prices_file):
-    portfolio = portfolio_cost(portfolio_file)
+    portfolio = read_portfolio(portfolio_file)
     prices = read_prices(prices_file)
     report = make_report(portfolio, prices)
 
