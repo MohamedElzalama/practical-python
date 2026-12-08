@@ -16,10 +16,10 @@
 
 
 import csv
+import sys
 
 def portfolio_cost(filename):
     '''Computes the total cost (shares*price) of a portfolio file'''
-    portfolio = []
     total_cost = 0.0
     with open(filename, 'rt') as f:
         rows = csv.reader(f)
@@ -30,11 +30,15 @@ def portfolio_cost(filename):
                 nshares = int(record['shares'])
                 price = float(record['price'])
                 total_cost += nshares * price
-                portfolio.append((record['name'], nshares, price, total_cost))
             # This catches errors in int() and float() conversions above
             except ValueError:
                 print(f'Row {rowno}: Bad row: {row}')
-    return portfolio
+    return total_cost
 
+def main(argv):
+    if len(argv) != 2:
+        raise SystemExit(f'Usage: {argv[0]} portfolio_file')
+    print(f'Total cost: {portfolio_cost(argv[1]):.2f}')
 
-print(portfolio_cost('Work/Data/portfoliodate.csv'))
+if __name__ == '__main__':
+    main(sys.argv)
