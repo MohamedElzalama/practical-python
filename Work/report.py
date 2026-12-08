@@ -3,6 +3,7 @@
 # Exercise 2.4
 
 import csv
+import sys
 
 def portfolio_cost(filename):
     '''Computes the total cost (shares*price) of a portfolio file'''
@@ -49,4 +50,10 @@ def portfolio_report(portfolio_file, prices_file):
     prices = read_prices(prices_file)
     report = make_report(portfolio, prices)
 
-portfolio_report('Work/Data/portfolio.csv', 'Work/Data/prices.csv')
+def main(argv):
+    if len(argv) != 3:
+        raise SystemExit(f'Usage: {argv[0]} portfolio_file prices_file')
+    portfolio_report(argv[1], argv[2])
+
+if __name__ == '__main__':
+    main(sys.argv)
