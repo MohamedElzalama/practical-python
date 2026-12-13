@@ -5,12 +5,14 @@
 import sys
 import fileparse
 from stock import Stock
+from portfolio import Portfolio
 
 def read_portfolio(filename):
-    '''Reads a portfolio file into a list of Stock instances'''
+    '''Reads a portfolio file into a Portfolio of Stock instances'''
     with open(filename) as f:
         portdicts = fileparse.parse_csv(f, select=['name', 'shares', 'price'], types=[str, int, float])
-    return [Stock(d['name'], d['shares'], d['price']) for d in portdicts]
+    holdings = [Stock(d['name'], d['shares'], d['price']) for d in portdicts]
+    return Portfolio(holdings)
 
 def read_prices(filename):
     '''Reads a prices file into a dict of name -> price'''
