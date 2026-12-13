@@ -4,6 +4,8 @@
 
 class Stock:
     '''A single holding of stock'''
+    __slots__ = ('name', 'shares', 'price')
+
     def __init__(self, name, shares, price):
         self.name = name
         self.shares = shares
